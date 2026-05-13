@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インプルーブエナジー株式会社｜えっ!?臭わない!? 感染予防型仮設トイレ</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: calc(var(--header-h) + 60px) 5% 80px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 65% at 65% 45%, rgba(21,88,168,0.38) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 55% at 0% 85%, rgba(26,122,94,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 40% at 100% 10%, rgba(232,152,32,0.06) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.025;
+  background-image:
+    linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-inner {
+  position: relative; max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 0.85fr; gap: 72px; align-items: center;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 28px;
+}
+.hero-eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--accent); display: block; }
+.hero h1 {
+  font-size: clamp(28px, 4vw, 54px);
+  font-weight: 900; color: white;
+  line-height: 1.2; letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.hero h1 .shock {
+  display: block;
+  font-size: clamp(36px, 5.2vw, 70px);
+  color: var(--accent);
+  line-height: 1.1;
+}
+.hero-tagline {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px; color: rgba(255,255,255,0.5);
+  margin: 22px 0 40px;
+  line-height: 2.1;
+  padding-left: 16px;
+  border-left: 2px solid rgba(232,152,32,0.35);
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-trust {
+  display: flex; gap: 24px; align-items: center; flex-wrap: wrap;
+}
+.hero-trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.06em;
+}
+.hero-trust-item::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+/* Hero右カラム：数字カード */
+.hero-stats { display: flex; flex-direction: column; gap: 14px; }
+.stat-card {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 10px; padding: 22px 26px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+  cursor: default;
+}
+.stat-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--accent); opacity: 0.6;
+  transition: opacity 0.3s;
+}
+.stat-card:hover { border-color: rgba(232,152,32,0.3); transform: translateX(5px); }
+.stat-card:hover::before { opacity: 1; }
+.stat-num {
+  font-size: 38px; font-weight: 900; color: var(--accent);
+  line-height: 1; letter-spacing: -0.02em; margin-bottom: 6px;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.stat-num sup { font-size: 18px; vertical-align: super; }
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.stat-badge {
+  display: inline-block; background: rgba(232,152,32,0.15);
+  border: 1px solid rgba(232,152,32,0.25);
+  color: var(--accent); font-size: 10px; font-weight: 700;
+  padding: 2px 10px; border-radius: 20px; margin-top: 8px; letter-spacing: 0.08em;
+}
+
+/* ===== WHY SECTION ===== */
+.why-section {
+  background: var(--off-white);
+  padding: 96px 5%;
+}
+.why-inner { max-width: 1100px; margin: 0 auto; }
+.why-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.why-quote {
+  position: relative;
+  padding: 40px 40px 40px 52px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.05);
+}
+.why-quote::before {
+  content: '\201C';
+  position: absolute; top: 16px; left: 24px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 72px; color: var(--accent); opacity: 0.25; line-height: 1;
+}
+.why-quote p {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px; line-height: 2.1;
+  color: var(--text);
+}
+.why-quote .quote-name {
+  margin-top: 24px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.quote-avatar {
+  width: 44px; height: 44px; background: var(--navy);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: white; font-weight: 700; flex-shrink: 0;
+}
+.quote-person { font-size: 13px; color: var(--gray-dark); line-height: 1.5; }
+.quote-person strong { display: block; font-size: 14px; color: var(--text); font-weight: 700; }
+.why-text .placeholder-note {
+  font-size: 11px; color: var(--gray); background: var(--accent-light);
+  padding: 6px 12px; border-radius: 4px; margin-bottom: 20px;
+  display: inline-block; border: 1px solid rgba(232,152,32,0.2);
+}
+.why-vision {
+  margin-top: 32px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.vision-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 18px; background: white; border-radius: 8px;
+  border: 1px solid var(--border); transition: border-color 0.2s;
+}
+.vision-item:hover { border-color: var(--accent); }
+.vision-icon {
+  width: 36px; height: 36px; background: var(--navy);
+  border-radius: 7px; display: flex; align-items: center;
+  justify-content: center; font-size: 16px; flex-shrink: 0;
+}
+.vision-item h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.vision-item p { font-size: 12px; color: var(--gray); line-height: 1.7; }
+
+/* ===== PROBLEM → SOLUTION ===== */
+.solution-section { padding: 96px 5%; background: white; }
+.solution-inner { max-width: 1100px; margin: 0 auto; }
+.problem-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px;
+}
+.problem-card {
+  background: #FFF5F5;
+  border: 1px solid #FDD; border-radius: 10px; padding: 24px 20px;
+  position: relative;
+}
+.problem-card .p-icon { font-size: 28px; margin-bottom: 12px; }
+.problem-card h3 { font-size: 15px; font-weight: 700; color: #B00; margin-bottom: 8px; }
+.problem-card p { font-size: 13px; color: #666; line-height: 1.75; }
+.arrow-center {
+  text-align: center; padding: 12px;
+  font-size: 28px; color: var(--accent);
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+.solution-zero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  border-radius: 14px; padding: 40px 48px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  flex-wrap: wrap; margin-bottom: 56px;
+}
+.solution-zero-text h3 {
+  font-size: clamp(18px, 2.5vw, 28px); font-weight: 900; color: white;
+  margin-bottom: 8px; line-height: 1.3;
+}
+.solution-zero-text h3 span { color: var(--accent); }
+.solution-zero-text p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+.zero-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+.zero-badge {
+  background: rgba(232,152,32,0.15); border: 1px solid rgba(232,152,32,0.3);
+  color: var(--accent); font-size: 13px; font-weight: 700;
+  padding: 10px 20px; border-radius: 6px; letter-spacing: 0.06em;
+}
+
+/* 3つの解決 */
+.three-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.three-card {
+  border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.three-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.three-card-head {
+  background: var(--navy); padding: 28px 24px 20px;
+  text-align: center;
+}
+.three-card-head .num {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+  color: var(--accent); margin-bottom: 10px; display: block;
+}
+.three-card-head .icon { font-size: 36px; margin-bottom: 10px; display: block; }
+.three-card-head h3 { font-size: 18px; font-weight: 900; color: white; }
+.three-card-head h3 span { color: var(--accent); display: block; font-size: 22px; }
+.three-card-body { padding: 20px 22px 24px; }
+.three-card-body .reason {
+  font-size: 12px; font-weight: 700; color: var(--blue);
+  background: rgba(21,88,168,0.07); padding: 8px 12px; border-radius: 5px;
+  margin-bottom: 12px; display: block;
+}
+.three-card-body p { font-size: 13px; color: var(--gray-dark); line-height: 1.8; }
+
+/* ===== 導入事例 ===== */
+.cases-section { background: var(--off-white); padding: 96px 5%; }
+.cases-inner { max-width: 1100px; margin: 0 auto; }
+.cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.case-card {
+  background: white; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.case-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.case-img {
+  height: 180px; background: var(--navy-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; position: relative; overflow: hidden;
+}
+.case-img .scene-tag {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--accent); color: var(--navy);
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 3px;
+}
+.case-img .img-note {
+  position: absolute; bottom: 8px; right: 8px;
+  font-size: 10px; color: rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.4); padding: 2px 8px; border-radius: 2px;
+}
+.case-body { padding: 20px 20px 24px; }
+.case-type {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+  color: var(--blue); text-transform: uppercase; margin-bottom: 8px; display: block;
+}
+.case-body h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.5; }
+.voice-box {
+  background: var(--off-white); border-left: 3px solid var(--accent);
+  padding: 12px 14px; border-radius: 0 6px 6px 0; margin-bottom: 12px;
+}
+.voice-box p { font-size: 13px; color: var(--gray-dark); line-height: 1.75; font-style: italic; }
+.voice-box .voice-from { font-size: 11px; color: var(--gray); margin-top: 6px; }
+.case-detail-link {
+  font-size: 12px; color: var(--blue); font-weight: 700;
+  display: flex; align-items: center; gap: 4px;
+}
+.case-detail-link::after { content: '→'; }
+
+/* ===== ターゲット ===== */
+.target-section { background: white; padding: 96px 5%; }
+.target-inner { max-width: 1100px; margin: 0 auto; }
+.target-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+.target-card {
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 28px 22px;
+  cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden;
+  text-decoration: none; color: inherit; display: block;
+}
+.target-card::after {
+  content: '詳しく見る →';
+  position: absolute; bottom: 18px; right: 20px;
+  font-size: 11px; color: var(--blue); font-weight: 700;
+  opacity: 0; transition: opacity 0.2s;
+}
+.target-card:hover { border-color: var(--navy); transform: translateY(-4px); box-shadow: 0 10px 32px rgba(0,0,0,0.07); }
+.target-card:hover::after { opacity: 1; }
+.target-num {
+  font-size: 48px; font-weight: 900; color: var(--gray-light);
+  line-height: 1; margin-bottom: 16px; font-family: 'Noto Sans JP', sans-serif;
+  letter-spacing: -0.04em;
+}
+.target-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+.target-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.target-card p { font-size: 13px; color: var(--gray); line-height: 1.8; margin-bottom: 32px; }
+.target-benefit {
+  padding: 10px 14px; background: var(--accent-light);
+  border-radius: 6px; font-size: 12px; color: var(--accent-dark);
+  font-weight: 700; line-height: 1.5;
+}
+
+/* ===== 実績・権威 ===== */
+.authority-section { background: var(--navy); padding: 80px 5%; }
+.authority-inner { max-width: 1100px; margin: 0 auto; }
+.authority-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.authority-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 28px 24px; text-align: center;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.authority-card:hover { border-color: rgba(232,152,32,0.35); transform: translateY(-3px); }
+.authority-card .a-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+.authority-card h3 { font-size: 14px; font-weight: 700; color: white; margin-bottom: 8px; line-height: 1.5; }
+.authority-card p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.75; }
+.authority-card .a-year {
+  display: inline-block; background: rgba(232,152,32,0.15);
+  border: 1px solid rgba(232,152,32,0.25); color: var(--accent);
+  font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 20px; margin-top: 10px;
+}
+.authority-bar {
+  margin-top: 40px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+  padding: 28px 40px; display: flex; gap: 48px; align-items: center; flex-wrap: wrap;
+}
+.authority-bar-item { text-align: center; flex: 1; min-width: 160px; }
+.authority-bar-item .ab-label { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+.authority-bar-item .ab-value { font-size: 15px; font-weight: 700; color: white; line-height: 1.5; }
+
+/* ===== CTA ===== */
+.cta-section {
+  background: linear-gradient(135deg, #0C1E35 0%, #1558A8 60%, #0C2E50 100%);
+  padding: 100px 5%; text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.04;
+  background-image: radial-gradient(circle, white 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.cta-inner { position: relative; max-width: 680px; margin: 0 auto; }
+.cta-inner h2 { font-size: clamp(24px, 3.5vw, 42px); font-weight: 900; color: white; margin-bottom: 16px; line-height: 1.3; }
+.cta-inner p { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.9; margin-bottom: 44px; }
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+.cta-contact-row { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
+.cta-contact-item .cc-label { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px; }
+.cta-contact-item .cc-value { font-size: 17px; font-weight: 700; color: white; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .why-layout { grid-template-columns: 1fr; }
+  .problem-row, .three-grid, .cases-grid, .authority-grid { grid-template-columns: 1fr; }
+  .target-grid { grid-template-columns: repeat(2, 1fr); }
+  .solution-zero { flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .target-grid { grid-template-columns: 1fr; }
+  .hero h1 .shock { font-size: clamp(36px, 10vw, 54px); }
+}
+</style>
+</head>
+<body>
+
+<!-- PROPOSAL BANNER -->
+<div class="proposal-banner" id="banner">
+  <p><strong>📐 改修提案デモサイト</strong>　このページはコトサブスク（株式会社コトナッツ）が制作した改修提案用サンプルです。テキスト・写真は仮のものです。</p>
+  <button class="banner-close" onclick="document.getElementById('banner').remove()">閉じる</button>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="index.html" class="header-logo">
+    <div class="header-logo-mark">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11 2L20 7V15L11 20L2 15V7L11 2Z" fill="#0C1E35" stroke="#0C1E35" stroke-width="0.5"/>
+        <path d="M11 6L16 9V13L11 16L6 13V9L11 6Z" fill="#E89820"/>
+        <circle cx="11" cy="11" r="2" fill="#0C1E35"/>
+      </svg>
+    </div>
+    <div class="header-logo-text">
+      <span class="ja">インプルーブエナジー株式会社</span>
+      <span class="en">IM-PROVE ENERGY Inc.</span>
+    </div>
+  </a>
+  <nav class="header-nav">
+    <a href="index.html" class="active">ホーム</a>
+    <a href="story.html">私たちについて</a>
+    <a href="products.html">製品</a>
+    <a href="index.html#cases">導入事例</a>
+    <a href="index.html#contact" class="header-cta">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-eyebrow">Zero Mission — 不安・不満・不便をゼロへ</div>
+      <h1>
+        仮設トイレなのに
+        <span class="shock">えっ!?<br>臭わない!?</span>
+      </h1>
+      <p class="hero-tagline">
+        日本の新常識が、世界を変える。<br>
+        命を守るトイレを、すべての現場へ。
+      </p>
+      <div class="hero-btns">
+        <a href="products.html" class="btn-primary">製品を見る</a>
+        <a href="story.html" class="btn-outline-white">私たちのビジョン</a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item">特許取得済み</div>
+        <div class="hero-trust-item">国際特許申請中</div>
+        <div class="hero-trust-item">日本トイレ協会特別会員</div>
+        <div class="hero-trust-item">レジリエンス大賞受賞</div>
+      </div>
+    </div>
+    <div class="hero-stats fade-up" style="transition-delay:0.15s">
+      <div class="stat-card">
+        <div class="stat-num">150<sup>基以上</sup></div>
+        <div class="stat-label">2024年能登半島地震で<br>無償提供した実績</div>
+        <span class="stat-badge">災害支援実績</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">W受賞</div>
+        <div class="stat-label">ジャパン・レジリエンス・アワード2025<br>優秀賞＋優良賞をダブル受賞</div>
+        <span class="stat-badge">2025年受賞</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">PCT</div>
+        <div class="stat-label">国際特許出願済み（PCT/JP2025/008519）<br>世界展開を見据えた技術</div>
+        <span class="stat-badge">国際特許</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY / STORY -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="why-layout">
+      <div class="why-quote fade-up">
+        <p>
+          「仮設トイレは汚くて当たり前」<br>
+          そんな常識に、ずっと違和感があった。<br><br>
+          能登の被災地で見た光景が、私たちの覚悟を決めた。<br>
+          トイレを我慢して、健康を損なっていく人たちを。<br><br>
+          臭いがしない。感染しない。清潔なトイレは<br>
+          贅沢ではなく、命に関わる問題だ。
+        </p>
+        <div class="quote-name">
+          <div class="quote-avatar">尾</div>
+          <div class="quote-person">
+            <strong>尾張 伸行</strong>
+            代表取締役社長 ／ インプルーブエナジー株式会社
+            <br><span style="font-size:11px;color:var(--gray);">※このコメントは仮のテキストです。実際のインタビューをもとに差し替えます</span>
+          </div>
+        </div>
+      </div>
+      <div class="why-text fade-up" style="transition-delay:0.1s">
+        <div class="section-label">OUR WHY</div>
+        <h2 class="section-title">なぜ、私たちは<br>これをやるのか。</h2>
+        <p class="section-lead">「不安・不満・不便」をゼロにする。それが私たちのZero missionです。</p>
+        <div class="why-vision">
+          <div class="vision-item">
+            <div class="vision-icon">🛡️</div>
+            <div>
+              <h4>命を守るインフラとして</h4>
+              <p>災害時のトイレ問題は「第二の災害」。清潔なトイレは水や食料と同じく、命に直結する問題です。</p>
+            </div>
+          </div>
+          <div class="vision-item">
+            <div class="vision-icon">🌏</div>
+            <div>
+              <h4>日本から世界へ</h4>
+              <p>国際特許を申請し、途上国の感染症予防にも貢献できる技術として世界展開を見据えています。</p>
+            </div>
+          </div>
+          <div class="vision-item">
+            <div class="vision-icon">🔬</div>
+            <div>
+              <h4>科学で常識を変える</h4>
+              <p>イグ・ノーベル賞受賞者・廣瀬名誉教授との共同開発。独自技術で「臭う」を根本から解決します。</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px;">
+          <a href="story.html" class="btn-outline">私たちのストーリーを読む</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM → SOLUTION -->
+<section class="solution-section">
+  <div class="solution-inner">
+    <div class="section-label fade-up">THE PROBLEM</div>
+    <h2 class="section-title fade-up">従来の仮設トイレには<br>3つの「不」がありました。</h2>
+    <div class="problem-row fade-up">
+      <div class="problem-card">
+        <div class="p-icon">😷</div>
+        <h3>不快：臭くて使えない</h3>
+        <p>クレームNO.1は「トイレの臭い」。来場者・作業員・避難者が使用を避け、健康被害や不満につながる。</p>
+      </div>
+      <div class="problem-card">
+        <div class="p-icon">🦠</div>
+        <h3>不安：感染リスクが高い</h3>
+        <p>密閉空間での排泄物による感染症リスク。被災地・医療現場・子どもが多い場所では特に深刻。</p>
+      </div>
+      <div class="problem-card">
+        <div class="p-icon">🔧</div>
+        <h3>不満：メンテナンスが大変</h3>
+        <p>高頻度の清掃・管理コストが現場の大きな負担に。人手不足の現場では特に手が回らない。</p>
+      </div>
+    </div>
+    <div class="arrow-center">▼</div>
+    <div class="solution-zero fade-up">
+      <div class="solution-zero-text">
+        <h3>3つの「不」を、<span>すべてゼロに。</span></h3>
+        <p>独自技術「マイナスイオン×低濃度オゾン」で、臭い・感染・メンテナンス問題を根本から解決します。</p>
+      </div>
+      <div class="zero-badges">
+        <div class="zero-badge">臭い → ZERO</div>
+        <div class="zero-badge">感染 → ZERO</div>
+        <div class="zero-badge">手間 → ZERO</div>
+      </div>
+    </div>
+    <div class="three-grid fade-up">
+      <div class="three-card">
+        <div class="three-card-head">
+          <span class="num">01</span>
+          <span class="icon">💨</span>
+          <h3>臭わない<span>NO SMELL</span></h3>
+        </div>
+        <div class="three-card-body">
+          <span class="reason">マイナスイオン＋低濃度オゾンだから</span>
+          <p>臭いの原因となる菌・ウイルスを不活性化。空間ごと消臭するため、こもった臭いが発生しません。</p>
+        </div>
+      </div>
+      <div class="three-card">
+        <div class="three-card-head">
+          <span class="num">02</span>
+          <span class="icon">🧬</span>
+          <h3>清潔<span>INFECTION FREE</span></h3>
+        </div>
+        <div class="three-card-body">
+          <span class="reason">シリコンラバー構造＋自動洗浄だから</span>
+          <p>汚れが付着しにくい素材と自動洗浄機能で、常に清潔な状態を維持。感染症リスクを大幅に低減。</p>
+        </div>
+      </div>
+      <div class="three-card">
+        <div class="three-card-head">
+          <span class="num">03</span>
+          <span class="icon">⚙️</span>
+          <h3>メンテフリー<span>MAINTENANCE FREE</span></h3>
+        </div>
+        <div class="three-card-body">
+          <span class="reason">フェーズフリー認証取得の設計だから</span>
+          <p>清掃頻度を大幅削減。管理コストを下げながら高い衛生環境を維持できます。現場の負担を最小化。</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <a href="products.html" class="btn-primary">製品ラインナップを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- 導入事例 -->
+<section class="cases-section" id="cases">
+  <div class="cases-inner">
+    <div class="section-label fade-up">CASE STUDIES</div>
+    <h2 class="section-title fade-up">導入いただいた<br>現場の声。</h2>
+    <p class="section-lead fade-up">自治体・イベント・建設現場など、さまざまな現場でご利用いただいています。</p>
+    <div class="cases-grid">
+      <div class="case-card fade-up">
+        <div class="case-img">
+          🏛️
+          <span class="scene-tag">自治体・防災</span>
+          <span class="img-note">※写真は差し替え</span>
+        </div>
+        <div class="case-body">
+          <span class="case-type">Municipal Government</span>
+          <h3>指定避難所への<br>常設型無臭トイレ導入</h3>
+          <div class="voice-box">
+            <p>「これまで仮設トイレの臭いが避難所生活の大きなストレスでしたが、導入後はクレームがゼロになりました。」</p>
+            <div class="voice-from">— 〇〇市 防災担当者様（※仮）</div>
+          </div>
+          <span class="case-detail-link">詳細を見る</span>
+        </div>
+      </div>
+      <div class="case-card fade-up" style="transition-delay:0.1s">
+        <div class="case-img">
+          🎪
+          <span class="scene-tag">野外イベント</span>
+          <span class="img-note">※写真は差し替え</span>
+        </div>
+        <div class="case-body">
+          <span class="case-type">Outdoor Festival</span>
+          <h3>音楽フェスへの<br>ZoneZeroシリーズ導入</h3>
+          <div class="voice-box">
+            <p>「来場者アンケートでトイレへの満足度が大幅に向上。SNSでも『トイレが快適』と話題になりました。」</p>
+            <div class="voice-from">— イベント主催者様（※仮）</div>
+          </div>
+          <span class="case-detail-link">詳細を見る</span>
+        </div>
+      </div>
+      <div class="case-card fade-up" style="transition-delay:0.2s">
+        <div class="case-img">
+          🏗️
+          <span class="scene-tag">建設現場</span>
+          <span class="img-note">※写真は差し替え</span>
+        </div>
+        <div class="case-body">
+          <span class="case-type">Construction Site</span>
+          <h3>大型建設現場への<br>長期レンタル導入</h3>
+          <div class="voice-box">
+            <p>「作業員の定着率が改善されました。『トイレが綺麗な現場は違う』と求人でも好評です。」</p>
+            <div class="voice-from">— 建設会社 現場監督様（※仮）</div>
+          </div>
+          <span class="case-detail-link">詳細を見る</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ターゲット -->
+<section class="target-section">
+  <div class="target-inner">
+    <div class="section-label fade-up">FOR YOUR NEEDS</div>
+    <h2 class="section-title fade-up">あなたの現場の課題、<br>解決できます。</h2>
+    <div class="target-grid">
+      <a href="#" class="target-card fade-up">
+        <div class="target-num">01</div>
+        <span class="target-icon">🏛️</span>
+        <h3>自治体・防災担当者様</h3>
+        <p>避難所のトイレ問題は「第二の災害」。今から備えることが住民の命を守ります。</p>
+        <div class="target-benefit">災害時でも臭わない・感染しない備蓄を</div>
+      </a>
+      <a href="#" class="target-card fade-up" style="transition-delay:0.08s">
+        <div class="target-num">02</div>
+        <span class="target-icon">🎪</span>
+        <h3>イベント主催者様</h3>
+        <p>来場者クレームが減り、SNSでの評判が上がる。快適トイレがイベント成功の鍵。</p>
+        <div class="target-benefit">クレーム減少・SNS好評・リピーター獲得</div>
+      </a>
+      <a href="#" class="target-card fade-up" style="transition-delay:0.16s">
+        <div class="target-num">03</div>
+        <span class="target-icon">🏗️</span>
+        <h3>建設現場担当者様</h3>
+        <p>作業員のストレス軽減と定着率向上。清潔な現場環境が採用力にもつながります。</p>
+        <div class="target-benefit">定着率UP・採用強化・作業効率向上</div>
+      </a>
+      <a href="#" class="target-card fade-up" style="transition-delay:0.24s">
+        <div class="target-num">04</div>
+        <span class="target-icon">🤝</span>
+        <h3>代理店・パートナー様</h3>
+        <p>特許取得済みの差別化製品で新規開拓。販売・レンタル・紹介など柔軟に対応します。</p>
+        <div class="target-benefit">独自商材で競合のいない市場へ</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 権威・実績 -->
+<section class="authority-section">
+  <div class="authority-inner">
+    <div class="section-label" style="color:rgba(255,255,255,0.5);">
+      <span style="background:rgba(255,255,255,0.15);width:20px;height:1.5px;display:inline-block;margin-right:8px;vertical-align:middle;"></span>
+      AWARDS & CREDENTIALS
+    </div>
+    <h2 class="section-title" style="color:white;" >技術力が、認められています。</h2>
+    <div class="authority-grid">
+      <div class="authority-card fade-up">
+        <span class="a-icon">🏆</span>
+        <h3>ジャパン・レジリエンス・アワード<br>強靭化大賞 優秀賞</h3>
+        <p>ZoneZeroシリーズが国土強靱化に貢献する先進技術として評価・表彰。</p>
+        <span class="a-year">2025年</span>
+      </div>
+      <div class="authority-card fade-up" style="transition-delay:0.1s">
+        <span class="a-icon">🥈</span>
+        <h3>ジャパン・レジリエンス・アワード<br>強靭化大賞 優良賞</h3>
+        <p>常設型スイッチング式防災用無臭トイレが同年同アワードでW受賞。</p>
+        <span class="a-year">2025年</span>
+      </div>
+      <div class="authority-card fade-up" style="transition-delay:0.2s">
+        <span class="a-icon">🌐</span>
+        <h3>PCT国際特許出願<br>（PCT/JP2025/008519）</h3>
+        <p>途上国の感染症予防など海外展開を見据え、国際特許を出願済み。</p>
+        <span class="a-year">2025年3月</span>
+      </div>
+    </div>
+    <div class="authority-bar fade-up">
+      <div class="authority-bar-item">
+        <div class="ab-label">Research Partner</div>
+        <div class="ab-value">金沢大学 廣瀬幸雄名誉教授<br><span style="font-size:12px;color:rgba(255,255,255,0.5);">イグ・ノーベル賞受賞者と共同開発</span></div>
+      </div>
+      <div class="authority-bar-item">
+        <div class="ab-label">Disaster Response</div>
+        <div class="ab-value">能登半島地震で150基以上を<br><span style="font-size:12px;color:rgba(255,255,255,0.5);">無償提供・現地支援実績</span></div>
+      </div>
+      <div class="authority-bar-item">
+        <div class="ab-label">Membership</div>
+        <div class="ab-value">日本トイレ協会 特別会員<br><span style="font-size:12px;color:rgba(255,255,255,0.5);">フェーズフリー認証取得</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner fade-up">
+    <h2>まずは、お気軽に<br>ご相談ください。</h2>
+    <p>「うちの現場に合うの？」「費用は？」どんな疑問でも、<br>専任スタッフが丁寧にお答えします。</p>
+    <div class="cta-btns">
+      <a href="tel:0120337889" class="btn-primary">📞 今すぐ電話する</a>
+      <a href="mailto:info@im-prove-energy.jp" class="btn-outline-white">✉ メールで問い合わせ</a>
+    </div>
+    <div class="cta-contact-row">
+      <div class="cta-contact-item">
+        <div class="cc-label">Free Call</div>
+        <div class="cc-value">0120-337-889</div>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cc-label">Hours</div>
+        <div class="cc-value" style="font-size:14px;">平日 9:00〜18:00</div>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cc-label">Showroom</div>
+        <div class="cc-value" style="font-size:13px;">大阪市鶴見区鶴見4丁目2-3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">インプルーブエナジー株式会社</div>
+      <p>〒537-0001<br>大阪府大阪市東成区深江北1-3-29 ツカサビル2F<br>TEL: 06-6976-0222<br>設立: 2018年9月</p>
+    </div>
+    <div class="footer-col">
+      <h4>当社について</h4>
+      <ul>
+        <li><a href="story.html">私たちのストーリー</a></li>
+        <li><a href="#">会社概要</a></li>
+        <li><a href="#">共同開発者</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>製品・サービス</h4>
+      <ul>
+        <li><a href="products.html">製品一覧</a></li>
+        <li><a href="zonezero.html">ZoneZeroシリーズ</a></li>
+        <li><a href="#">代理店募集</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>情報</h4>
+      <ul>
+        <li><a href="#">ニュース</a></li>
+        <li><a href="#">メディア掲載</a></li>
+        <li><a href="#">お問い合わせ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copy">© 2025 IM-PROVE ENERGY Inc. All Rights Reserved.</div>
+    <div class="made-by">改修提案デモ制作：<span>コトサブスク（株式会社コトナッツ）</span></div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

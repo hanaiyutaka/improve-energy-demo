@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZoneZeroシリーズ（洋式）| インプルーブエナジー株式会社</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.page-hero {
+  background: var(--navy); padding: calc(var(--header-h) + 60px) 5% 60px;
+  position: relative; overflow: hidden;
+}
+.page-hero::after {
+  content:''; position:absolute; inset:0; opacity:0.03;
+  background-image: linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.page-hero-inner { max-width:1100px; margin:0 auto; position:relative; display:grid; grid-template-columns:1fr 0.7fr; gap:60px; align-items:center; }
+.page-hero .section-label { color:rgba(255,255,255,0.4); margin-bottom:12px; }
+.page-hero .section-label::before { background:rgba(255,255,255,0.3); }
+.page-hero h1 { font-size:clamp(22px,3.2vw,42px); font-weight:900; color:white; line-height:1.25; margin-bottom:16px; }
+.page-hero h1 em { font-style:normal; color:var(--accent); }
+.hero-award-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+.hero-award-chip { background:rgba(232,152,32,0.15); border:1px solid rgba(232,152,32,0.25); color:var(--accent); font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px; }
+.hero-prod-visual { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; min-height:260px; display:flex; align-items:center; justify-content:center; font-size:80px; flex-direction:column; gap:12px; position:relative; }
+.hero-prod-visual .img-note { font-size:11px; color:rgba(255,255,255,0.3); position:absolute; bottom:12px; }
+
+/* 技術説明 */
+.tech-section { padding:80px 5%; background:white; }
+.tech-inner { max-width:1100px; margin:0 auto; }
+.tech-layout { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-top:48px; }
+.tech-mechanism { display:flex; flex-direction:column; gap:20px; }
+.mech-item { display:flex; gap:16px; align-items:flex-start; padding:20px; border:1px solid var(--border); border-radius:10px; background:var(--off-white); transition:border-color 0.2s; }
+.mech-item:hover { border-color:var(--accent); }
+.mech-num { width:36px; height:36px; background:var(--navy); color:white; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+.mech-item h4 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.mech-item p { font-size:13px; color:var(--gray); line-height:1.75; }
+.tech-visual { position:sticky; top:88px; }
+.tech-diagram { background:var(--navy); border-radius:14px; padding:36px; }
+.tech-diagram h4 { font-size:13px; color:rgba(255,255,255,0.5); letter-spacing:0.1em; text-align:center; margin-bottom:24px; text-transform:uppercase; }
+.diagram-flow { display:flex; flex-direction:column; gap:0; }
+.diagram-step { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px 16px; display:flex; gap:12px; align-items:center; }
+.diagram-arrow { text-align:center; color:var(--accent); font-size:18px; padding:4px 0; }
+.diagram-step .d-icon { font-size:22px; flex-shrink:0; }
+.diagram-step .d-text { font-size:12px; color:rgba(255,255,255,0.7); line-height:1.6; }
+.diagram-step .d-text strong { color:white; display:block; font-size:13px; margin-bottom:2px; }
+.diagram-result { background:rgba(232,152,32,0.15); border:1px solid rgba(232,152,32,0.3); border-radius:8px; padding:14px 16px; text-align:center; margin-top:8px; }
+.diagram-result p { color:var(--accent); font-weight:700; font-size:14px; }
+
+/* スペック */
+.spec-section { background:var(--off-white); padding:80px 5%; }
+.spec-inner { max-width:1100px; margin:0 auto; }
+.spec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px; }
+.spec-card { background:white; border-radius:10px; border:1px solid var(--border); padding:24px 20px; }
+.spec-card .s-icon { font-size:28px; margin-bottom:12px; display:block; }
+.spec-card h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+.spec-card ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.spec-card ul li { font-size:12px; color:var(--gray-dark); padding-left:14px; position:relative; line-height:1.65; }
+.spec-card ul li::before { content:'—'; position:absolute; left:0; color:var(--accent); font-size:10px; top:3px; }
+
+/* 開発者 */
+.dev-section { padding:80px 5%; background:white; }
+.dev-inner { max-width:1100px; margin:0 auto; }
+.dev-layout { display:grid; grid-template-columns:0.55fr 1fr; gap:56px; align-items:center; margin-top:48px; }
+.dev-photo { background:var(--off-white); border-radius:12px; min-height:300px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; border:1px solid var(--border); }
+.dev-photo .photo-placeholder { font-size:56px; }
+.dev-photo p { font-size:11px; color:var(--gray); }
+.dev-info h3 { font-size:clamp(18px,2vw,24px); font-weight:700; color:var(--navy); margin-bottom:6px; }
+.dev-info .dev-title { font-size:13px; color:var(--gray); margin-bottom:20px; }
+.dev-info p { font-size:14px; color:var(--gray-dark); line-height:1.95; margin-bottom:16px; }
+.ig-badge { display:inline-flex; align-items:center; gap:8px; background:var(--accent-light); border:1px solid rgba(232,152,32,0.25); border-radius:6px; padding:8px 16px; font-size:12px; color:var(--accent-dark); font-weight:700; margin-top:8px; }
+
+/* CTA */
+.prod-cta { background:var(--navy); padding:72px 5%; text-align:center; }
+.prod-cta-inner { max-width:600px; margin:0 auto; }
+.prod-cta h2 { font-size:clamp(22px,3vw,34px); font-weight:900; color:white; margin-bottom:16px; }
+.prod-cta p { font-size:14px; color:rgba(255,255,255,0.55); margin-bottom:36px; line-height:1.9; }
+.prod-cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+@media (max-width:900px) {
+  .page-hero-inner, .tech-layout, .dev-layout { grid-template-columns:1fr; }
+  .spec-grid { grid-template-columns:1fr 1fr; }
+  .tech-visual { position:static; }
+}
+@media (max-width:600px) {
+  .spec-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="proposal-banner" id="banner">
+  <p><strong>📐 改修提案デモサイト</strong>　コトサブスク（株式会社コトナッツ）制作の改修提案用サンプルです。</p>
+  <button class="banner-close" onclick="document.getElementById('banner').remove()">閉じる</button>
+</div>
+
+<header class="site-header">
+  <a href="index.html" class="header-logo">
+    <div class="header-logo-mark">
+      <svg viewBox="0 0 22 22" fill="none"><path d="M11 2L20 7V15L11 20L2 15V7L11 2Z" fill="#0C1E35"/><path d="M11 6L16 9V13L11 16L6 13V9L11 6Z" fill="#E89820"/><circle cx="11" cy="11" r="2" fill="#0C1E35"/></svg>
+    </div>
+    <div class="header-logo-text">
+      <span class="ja">インプルーブエナジー株式会社</span>
+      <span class="en">IM-PROVE ENERGY Inc.</span>
+    </div>
+  </a>
+  <nav class="header-nav">
+    <a href="index.html">ホーム</a>
+    <a href="story.html">私たちについて</a>
+    <a href="products.html" class="active">製品</a>
+    <a href="index.html#cases">導入事例</a>
+    <a href="index.html#contact" class="header-cta">お問い合わせ</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <div class="section-label">ZoneZero Series — 主力製品</div>
+      <h1>えっ!?臭わない!?<br>感染予防型 仮設トイレ<br><em>『ZoneZero』シリーズ</em>（洋式）</h1>
+      <p style="color:rgba(255,255,255,0.55);font-size:14px;line-height:1.9;max-width:480px;">マイナスイオン×低濃度オゾンで菌を不活性化。臭いの発生を根本から断ち、感染予防を実現した特許取得済みの革新的仮設トイレ。</p>
+      <div class="hero-award-chips">
+        <span class="hero-award-chip">🏆 レジリエンス大賞 優秀賞</span>
+        <span class="hero-award-chip">特許取得済み</span>
+        <span class="hero-award-chip">フェーズフリー認証</span>
+        <span class="hero-award-chip">国際特許申請中</span>
+      </div>
+    </div>
+    <div class="hero-prod-visual fade-up">
+      🚽
+      <span style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:700;letter-spacing:0.1em;">ZoneZero Series</span>
+      <span class="img-note">※製品写真は差し替え</span>
+    </div>
+  </div>
+</section>
+
+<!-- 技術 -->
+<section class="tech-section">
+  <div class="tech-inner">
+    <div class="section-label fade-up">TECHNOLOGY</div>
+    <h2 class="section-title fade-up">なぜ臭わないのか。<br>技術の仕組み。</h2>
+    <div class="tech-layout">
+      <div class="tech-mechanism">
+        <div class="mech-item fade-up">
+          <div class="mech-num">01</div>
+          <div>
+            <h4>マイナスイオン生成・噴霧</h4>
+            <p>マイナスイオンを空間内に充満させ、臭いの原因となる有機物を分解。密閉空間でもクリーンな空気を維持します。</p>
+          </div>
+        </div>
+        <div class="mech-item fade-up" style="transition-delay:0.08s">
+          <div class="mech-num">02</div>
+          <div>
+            <h4>低濃度オゾンによる熱触媒</h4>
+            <p>安全な低濃度オゾンが菌・ウイルスを不活性化。感染症の原因となる病原体を除去し、衛生的な空間を保ちます。</p>
+          </div>
+        </div>
+        <div class="mech-item fade-up" style="transition-delay:0.16s">
+          <div class="mech-num">03</div>
+          <div>
+            <h4>シリコンラバー構造</h4>
+            <p>汚れが付着しにくいシリコン素材を採用。清掃の手間を大幅に削減しながら、常に清潔な状態を維持します。</p>
+          </div>
+        </div>
+        <div class="mech-item fade-up" style="transition-delay:0.24s">
+          <div class="mech-num">04</div>
+          <div>
+            <h4>自動水洗機能＋大容量タンク</h4>
+            <p>100Lの大容量タンクと自動水洗で、水道のない場所でも清潔な使用環境を実現。電源があれば設置可能です。</p>
+          </div>
+        </div>
+      </div>
+      <div class="tech-visual fade-up" style="transition-delay:0.1s">
+        <div class="tech-diagram">
+          <h4>Zone Zero の仕組み</h4>
+          <div class="diagram-flow">
+            <div class="diagram-step">
+              <span class="d-icon">⚡</span>
+              <div class="d-text"><strong>マイナスイオン生成</strong>専用装置がマイナスイオンを継続生成・噴霧</div>
+            </div>
+            <div class="diagram-arrow">＋</div>
+            <div class="diagram-step">
+              <span class="d-icon">🌀</span>
+              <div class="d-text"><strong>低濃度オゾン放出</strong>安全な濃度のオゾンが空間内を循環</div>
+            </div>
+            <div class="diagram-arrow">↓</div>
+            <div class="diagram-step">
+              <span class="d-icon">🦠</span>
+              <div class="d-text"><strong>菌・ウイルスを不活性化</strong>酸化分解により病原体を除去</div>
+            </div>
+            <div class="diagram-arrow">↓</div>
+            <div class="diagram-result">
+              <p>臭いゼロ・感染予防・清潔を同時に実現</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- スペック -->
+<section class="spec-section">
+  <div class="spec-inner">
+    <div class="section-label fade-up">SPECIFICATIONS</div>
+    <h2 class="section-title fade-up">製品スペック</h2>
+    <div class="spec-grid">
+      <div class="spec-card fade-up">
+        <span class="s-icon">📐</span>
+        <h3>サイズ・設置</h3>
+        <ul>
+          <li>使用人数に関わらず大きな入口を確保</li>
+          <li>スロープ・大型ステップで安全な昇降</li>
+          <li>使用可能スペース 内寸900mm×1,200mm</li>
+          <li>洗面所の設備も完備</li>
+        </ul>
+      </div>
+      <div class="spec-card fade-up" style="transition-delay:0.08s">
+        <span class="s-icon">💧</span>
+        <h3>水・衛生システム</h3>
+        <ul>
+          <li>100Lの大容量・清水タンク</li>
+          <li>汚水と清水を完全分離した2タンク構造</li>
+          <li>水が少なくなると自動で節水モードへ移行</li>
+          <li>45Lの汚水貯留タンク（最大約15回）</li>
+        </ul>
+      </div>
+      <div class="spec-card fade-up" style="transition-delay:0.16s">
+        <span class="s-icon">🔬</span>
+        <h3>除菌・消臭システム</h3>
+        <ul>
+          <li>マイナスイオン生成・噴霧装置搭載</li>
+          <li>低濃度オゾン（1ppm以下）で安全に除菌</li>
+          <li>シリコンラバーで汚れ付着を防止</li>
+          <li>フェーズフリー認証取得済み</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 共同開発者 -->
+<section class="dev-section">
+  <div class="dev-inner">
+    <div class="section-label fade-up">CO-DEVELOPER</div>
+    <h2 class="section-title fade-up">イグ・ノーベル賞受賞者との<br>共同開発。</h2>
+    <div class="dev-layout">
+      <div class="dev-photo fade-up">
+        <div class="photo-placeholder">👨‍🔬</div>
+        <p>※写真は差し替え</p>
+      </div>
+      <div class="dev-info fade-up" style="transition-delay:0.1s">
+        <h3>廣瀬 幸雄（ひろせ ゆきお）</h3>
+        <p class="dev-title">金沢大学名誉教授 ／ 感染予防型仮設トイレ 共同開発者</p>
+        <p>コーヒーに関する研究を長年行い、日本コーヒー文学会会長およびコーヒーサイエンス委員会に所属。マイナスイオンと低濃度オゾンによる独自技術を開発し、インプルーブエナジーとの共同開発でZoneZeroシリーズに搭載。</p>
+        <p>2003年には「ハトに嫌われた顔の化学的考察」でイグ・ノーベル化学賞を受賞。</p>
+        <span class="ig-badge">🏅 イグ・ノーベル賞受賞者</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="prod-cta">
+  <div class="prod-cta-inner fade-up">
+    <h2>導入について<br>ご相談ください。</h2>
+    <p>「現場に何台必要？」「費用は？」「レンタルと購入どちらがいい？」<br>専任スタッフがご要望に合わせてご提案します。</p>
+    <div class="prod-cta-btns">
+      <a href="tel:0120337889" class="btn-primary">📞 今すぐ電話する</a>
+      <a href="products.html" class="btn-outline-white">← 製品一覧に戻る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">インプルーブエナジー株式会社</div>
+      <p>〒537-0001 大阪府大阪市東成区深江北1-3-29 ツカサビル2F<br>TEL: 06-6976-0222</p>
+    </div>
+    <div class="footer-col"><h4>当社について</h4><ul><li><a href="story.html">ストーリー</a></li><li><a href="#">会社概要</a></li></ul></div>
+    <div class="footer-col"><h4>製品</h4><ul><li><a href="products.html">製品一覧</a></li><li><a href="zonezero.html">ZoneZero</a></li></ul></div>
+    <div class="footer-col"><h4>お問い合わせ</h4><ul><li><a href="index.html#contact">お問い合わせ</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copy">© 2025 IM-PROVE ENERGY Inc.</div>
+    <div class="made-by">改修提案デモ制作：<span>コトサブスク（株式会社コトナッツ）</span></div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

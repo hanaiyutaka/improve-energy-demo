@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>私たちのストーリー | インプルーブエナジー株式会社</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.page-hero {
+  background: var(--navy); padding: calc(var(--header-h) + 72px) 5% 72px;
+  position: relative; overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(21,88,168,0.3) 0%, transparent 65%);
+}
+.page-hero-inner { max-width: 800px; margin: 0 auto; position: relative; text-align: center; }
+.page-hero .section-label { color: rgba(255,255,255,0.45); justify-content: center; margin-bottom: 16px; }
+.page-hero .section-label::before { background: rgba(255,255,255,0.3); }
+.page-hero h1 { font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: white; line-height: 1.2; margin-bottom: 20px; }
+.page-hero p { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 2; }
+
+/* WHY ストーリー */
+.story-section { padding: 96px 5%; background: white; }
+.story-inner { max-width: 800px; margin: 0 auto; }
+.story-note {
+  background: var(--accent-light); border: 1px solid rgba(232,152,32,0.25);
+  border-radius: 6px; padding: 10px 16px; font-size: 12px; color: var(--accent-dark);
+  margin-bottom: 40px; display: inline-block;
+}
+.story-block { margin-bottom: 64px; }
+.story-block .s-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: var(--blue);
+  text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.story-block .s-label::before { content: ''; width: 20px; height: 1.5px; background: var(--blue); display: block; }
+.story-block h2 { font-size: clamp(20px, 2.5vw, 30px); font-weight: 900; color: var(--navy); margin-bottom: 20px; line-height: 1.35; }
+.story-block p { font-size: 15px; color: var(--gray-dark); line-height: 2.1; margin-bottom: 16px; }
+.story-img-placeholder {
+  background: var(--off-white); border: 1px solid var(--border); border-radius: 10px;
+  height: 240px; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 8px; margin: 28px 0;
+  font-size: 36px;
+}
+.story-img-placeholder p { font-size: 12px; color: var(--gray); margin: 0; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+/* ビジョン */
+.vision-section { background: var(--off-white); padding: 80px 5%; }
+.vision-inner { max-width: 1100px; margin: 0 auto; }
+.vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.vision-card { background: white; border-radius: 12px; padding: 32px 24px; border: 1px solid var(--border); transition: border-color 0.25s, transform 0.25s; }
+.vision-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.vision-card .v-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+.vision-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.4; }
+.vision-card p { font-size: 13px; color: var(--gray); line-height: 1.85; }
+.zero-mission-box {
+  margin-top: 40px; background: var(--navy); border-radius: 14px;
+  padding: 40px 48px; text-align: center;
+}
+.zero-mission-box .zm-en { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: rgba(255,255,255,0.4); margin-bottom: 10px; text-transform: uppercase; }
+.zero-mission-box h3 { font-size: clamp(18px, 2.5vw, 28px); font-weight: 900; color: white; margin-bottom: 12px; }
+.zero-mission-box h3 span { color: var(--accent); }
+.zero-mission-box p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.9; max-width: 500px; margin: 0 auto; }
+
+/* チーム */
+.team-section { padding: 80px 5%; background: white; }
+.team-inner { max-width: 1100px; margin: 0 auto; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.team-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.team-photo { height: 200px; background: var(--off-white); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+.team-photo .avatar { font-size: 48px; }
+.team-photo .photo-note { font-size: 11px; color: var(--gray); }
+.team-body { padding: 20px; }
+.team-body .t-role { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--blue); text-transform: uppercase; margin-bottom: 6px; display: block; }
+.team-body h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.team-body p { font-size: 13px; color: var(--gray); line-height: 1.75; }
+.team-note {
+  margin-top: 32px; text-align: center; font-size: 13px; color: var(--gray);
+  background: var(--off-white); border-radius: 8px; padding: 16px;
+  border: 1px solid var(--border);
+}
+
+/* SNS */
+.sns-section { background: var(--off-white); padding: 72px 5%; }
+.sns-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.sns-inner h2 { font-size: clamp(20px, 2.5vw, 30px); font-weight: 900; margin-bottom: 12px; }
+.sns-inner p { font-size: 14px; color: var(--gray-dark); line-height: 1.9; margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+.sns-list { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.sns-btn { display: flex; align-items: center; gap: 8px; padding: 12px 22px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--text); background: white; transition: border-color 0.2s, transform 0.2s; text-decoration: none; }
+.sns-btn:hover { border-color: var(--navy); transform: translateY(-2px); }
+.sns-btn .sns-icon { font-size: 18px; }
+
+/* CTA */
+.story-cta { background: var(--navy); padding: 72px 5%; text-align: center; }
+.story-cta-inner { max-width: 600px; margin: 0 auto; }
+.story-cta h2 { font-size: clamp(22px, 3vw, 34px); font-weight: 900; color: white; margin-bottom: 16px; }
+.story-cta p { color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.9; margin-bottom: 36px; }
+.story-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .vision-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+  .zero-mission-box { padding: 28px 24px; }
+}
+@media (max-width: 600px) {
+  .vision-grid, .team-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="proposal-banner" id="banner">
+  <p><strong>📐 改修提案デモサイト</strong>　コトサブスク（株式会社コトナッツ）制作の改修提案用サンプルです。テキスト・写真はすべて仮のものです。</p>
+  <button class="banner-close" onclick="document.getElementById('banner').remove()">閉じる</button>
+</div>
+
+<header class="site-header">
+  <a href="index.html" class="header-logo">
+    <div class="header-logo-mark">
+      <svg viewBox="0 0 22 22" fill="none"><path d="M11 2L20 7V15L11 20L2 15V7L11 2Z" fill="#0C1E35"/><path d="M11 6L16 9V13L11 16L6 13V9L11 6Z" fill="#E89820"/><circle cx="11" cy="11" r="2" fill="#0C1E35"/></svg>
+    </div>
+    <div class="header-logo-text">
+      <span class="ja">インプルーブエナジー株式会社</span>
+      <span class="en">IM-PROVE ENERGY Inc.</span>
+    </div>
+  </a>
+  <nav class="header-nav">
+    <a href="index.html">ホーム</a>
+    <a href="story.html" class="active">私たちについて</a>
+    <a href="products.html">製品</a>
+    <a href="index.html#cases">導入事例</a>
+    <a href="index.html#contact" class="header-cta">お問い合わせ</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-inner">
+    <div class="section-label">OUR STORY</div>
+    <h1>なぜ、私たちは<br>仮設トイレをつくるのか。</h1>
+    <p>技術でも、デザインでも、価格でもなく。<br>私たちが伝えたいのは、この仕事をする「理由」です。</p>
+  </div>
+</section>
+
+<section class="story-section">
+  <div class="story-inner">
+    <span class="story-note">💡 このページのテキスト・写真はすべて仮のものです。社長・スタッフへのインタビューをもとに実際のストーリーに差し替えます。</span>
+
+    <div class="story-block fade-up">
+      <div class="s-label">ORIGIN</div>
+      <h2>「仮設トイレは汚くて当たり前」<br>その常識に、違和感があった。</h2>
+      <p>建設現場、野外イベント、そして災害の避難所。どこに行っても、仮設トイレは「我慢するもの」として扱われていた。</p>
+      <p>臭い。汚い。使いたくない。そんな声を当たり前のように聞き続けた。でも本当にそれでいいのか。トイレは人間の尊厳に関わる問題だ。</p>
+      <div class="story-img-placeholder">
+        🏗️
+        <p>※創業のきっかけとなった現場の写真（差し替え予定）</p>
+      </div>
+      <p>代表の尾張は、長年仮設トイレ業界に携わる中で、その「当たり前」を変えることを決意した。（※実際のエピソードに差し替え）</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="story-block fade-up">
+      <div class="s-label">TURNING POINT</div>
+      <h2>能登半島地震が、<br>私たちの覚悟を決めた。</h2>
+      <p>2024年1月、能登半島地震が発生した。私たちはすぐに動いた。感染予防型仮設トイレを延べ150基以上、無償で現地に届けた。</p>
+      <div class="story-img-placeholder">
+        🚑
+        <p>※能登半島地震支援時の写真（差し替え予定）</p>
+      </div>
+      <p>避難所で見たのは、トイレを我慢して水分を取らず、体調を崩していく人たちの姿だった。不衛生なトイレが「第二の災害」を引き起こしていた。</p>
+      <p>「これは他人事じゃない。日本全国どこでも起きうる。そして、解決できる技術が私たちにはある。」</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="story-block fade-up">
+      <div class="s-label">MISSION</div>
+      <h2>「臭い・感染・手間」<br>すべてゼロにする使命。</h2>
+      <p>私たちのミッションは「Zero mission（ゼロミッション）」。事業者様・使用者様の「不安・不満・不便」をゼロにすること。</p>
+      <p>単に臭わないトイレを売るのではなく、命を守るインフラとして、世界に届けること。それが私たちの存在理由です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ビジョン -->
+<section class="vision-section">
+  <div class="vision-inner">
+    <div class="section-label fade-up">OUR VISION</div>
+    <h2 class="section-title fade-up">私たちが描く未来。</h2>
+    <div class="vision-grid">
+      <div class="vision-card fade-up">
+        <span class="v-icon">🛡️</span>
+        <h3>命を守るインフラとして</h3>
+        <p>災害時のトイレ問題は「第二の災害」。清潔なトイレを当たり前のものにすることが、命を守ることにつながります。</p>
+      </div>
+      <div class="vision-card fade-up" style="transition-delay:0.1s">
+        <span class="v-icon">🌏</span>
+        <h3>日本の技術を世界へ</h3>
+        <p>国際特許を取得し、途上国の感染症予防にも貢献できる技術として、世界市場への展開を見据えています。</p>
+      </div>
+      <div class="vision-card fade-up" style="transition-delay:0.2s">
+        <span class="v-icon">♻️</span>
+        <h3>持続可能な社会へ</h3>
+        <p>太陽光発電との連携や省エネ設計で、環境負荷を最小限に。次世代に誇れるビジネスモデルを追求します。</p>
+      </div>
+    </div>
+    <div class="zero-mission-box fade-up">
+      <div class="zm-en">Zero Mission</div>
+      <h3>「不安・不満・不便」を<span>すべてゼロへ。</span></h3>
+      <p>私たちの使命は、事業者様・使用者様が感じるすべてのストレスをゼロにすること。それが、インプルーブエナジーの存在理由です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- チーム -->
+<section class="team-section">
+  <div class="team-inner">
+    <div class="section-label fade-up">OUR TEAM</div>
+    <h2 class="section-title fade-up">この想いを持って<br>働く人たち。</h2>
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-photo"><div class="avatar">👨‍💼</div><p class="photo-note">※写真差し替え</p></div>
+        <div class="team-body">
+          <span class="t-role">CEO</span>
+          <h3>尾張 伸行</h3>
+          <p>代表取締役社長。「仮設トイレの常識を変える」という使命のもと、2018年に創業。（※実際のプロフィールに差し替え）</p>
+        </div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:0.1s">
+        <div class="team-photo"><div class="avatar">👩‍💼</div><p class="photo-note">※写真差し替え</p></div>
+        <div class="team-body">
+          <span class="t-role">Sales</span>
+          <h3>スタッフ A</h3>
+          <p>「お客様の現場の課題を一緒に解決する」をモットーに、日々提案活動を行っています。（※実際のコメントに差し替え）</p>
+        </div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:0.2s">
+        <div class="team-photo"><div class="avatar">👨‍🔧</div><p class="photo-note">※写真差し替え</p></div>
+        <div class="team-body">
+          <span class="t-role">Technical</span>
+          <h3>スタッフ B</h3>
+          <p>製品の技術サポートを担当。「現場で困ったらすぐ動く」を信条に、導入後のフォローも徹底します。（※差し替え）</p>
+        </div>
+      </div>
+    </div>
+    <p class="team-note">※スタッフ紹介はインタビュー後に実際の写真・コメントに差し替えます。「人を出す」ことで共感・信頼を生む設計です。</p>
+  </div>
+</section>
+
+<!-- SNS -->
+<section class="sns-section">
+  <div class="sns-inner fade-up">
+    <div class="section-label" style="justify-content:center;">SNS</div>
+    <h2>日々の活動を発信しています。</h2>
+    <p>現場の様子・イベントレポート・スタッフの声。SNSでは私たちのリアルな日常をお届けしています。ぜひフォローしてください。</p>
+    <div class="sns-list">
+      <a href="#" class="sns-btn"><span class="sns-icon">📸</span>Instagram</a>
+      <a href="#" class="sns-btn"><span class="sns-icon">🎵</span>TikTok</a>
+      <a href="#" class="sns-btn"><span class="sns-icon">✖️</span>X（旧Twitter）</a>
+      <a href="#" class="sns-btn"><span class="sns-icon">📘</span>Facebook</a>
+      <a href="#" class="sns-btn"><span class="sns-icon">▶️</span>YouTube</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="story-cta">
+  <div class="story-cta-inner fade-up">
+    <h2>私たちと一緒に、<br>現場を変えませんか？</h2>
+    <p>製品のご導入・代理店のご相談・メディア掲載など、<br>どんなことでもお気軽にご連絡ください。</p>
+    <div class="story-cta-btns">
+      <a href="index.html#contact" class="btn-primary">お問い合わせ</a>
+      <a href="products.html" class="btn-outline-white">製品を見る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">インプルーブエナジー株式会社</div>
+      <p>〒537-0001 大阪府大阪市東成区深江北1-3-29 ツカサビル2F<br>TEL: 06-6976-0222 ／ 設立: 2018年9月</p>
+    </div>
+    <div class="footer-col"><h4>当社について</h4><ul><li><a href="story.html">ストーリー</a></li><li><a href="#">会社概要</a></li></ul></div>
+    <div class="footer-col"><h4>製品</h4><ul><li><a href="products.html">製品一覧</a></li><li><a href="zonezero.html">ZoneZero</a></li></ul></div>
+    <div class="footer-col"><h4>情報</h4><ul><li><a href="#">ニュース</a></li><li><a href="index.html#contact">お問い合わせ</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copy">© 2025 IM-PROVE ENERGY Inc.</div>
+    <div class="made-by">改修提案デモ制作：<span>コトサブスク（株式会社コトナッツ）</span></div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
